@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iniciar sesión - PERUVIAN SEEX</title>
+  <style>body{background:#0d0d0d;}</style>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">⚡ PERUVIAN SEEX ⚡</div>
+    <nav class="nav">
+      <a href="register.html" class="nav-link">Registrarse</a>
+      <a href="productos.html" class="nav-link">Ver productos</a>
+    </nav>
+  </header>
+
+  <main class="main auth-page">
+    <div class="auth-card">
+      <h2>Iniciar sesión</h2>
+      <form id="formLogin">
+        <input id="loginUser" placeholder="Usuario" required />
+        <input id="loginPass" placeholder="Contraseña" type="password" required />
+        <button class="btn-primary" type="submit">Entrar</button>
+        <p class="muted">¿No tienes cuenta? <a href="register.html">Crear cuenta</a></p>
+        <div id="loginMsg" class="muted"></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="Scrip.js"></script>
+
+  <script>
+    // REDIRECCIÓN SOLO SI YA ESTÁS LOGUEADO
+    (function(){
+      try {
+        const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+        if(auth && auth.user){
+          // ya está logueado, mandar a productos
+          window.location.href = 'productos.html';
+        }
+        // no hacer nada si no está logueado
+      } catch(e) { console.error(e); }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PERUVIAN SEEX - Inicio</title>
+  <!-- Fondo negro inicial para evitar flash blanco -->
+  <style>body{background:#0d0d0d;}</style>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <!-- Redirección según sesión -->
+  <script>
+    const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+    if(auth && auth.user){
+      window.location.href = 'productos.html';
+    } else {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <!-- Scripts generales -->
+  <script src="Scrip.js"></script>
+</body>
+</html>

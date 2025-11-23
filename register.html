@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registrarse - PERUVIAN SEEX</title>
+  <!-- Fondo negro inicial para evitar flash blanco -->
+  <style>body { background: #0d0d0d; }</style>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">⚡ PERUVIAN SEEX ⚡</div>
+    <nav class="nav">
+      <a href="login.html" class="nav-link">Iniciar sesión</a>
+      <a href="productos.html" class="nav-link">Ver productos</a>
+    </nav>
+  </header>
+
+  <main class="main auth-page">
+    <div class="auth-card">
+      <h2>Crear cuenta</h2>
+      <form id="formRegister">
+        <input id="regUser" placeholder="Usuario" required />
+        <input id="regEmail" placeholder="Correo (opcional)" type="email" />
+        <input id="regPass" placeholder="Contraseña" type="password" required />
+        <input id="regPass2" placeholder="Repetir Contraseña" type="password" required />
+        <button class="btn-primary" type="submit">Crear cuenta</button>
+        <p class="muted">¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+        <div id="regMsg" class="muted"></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Scripts generales -->
+  <script src="Scrip.js"></script>
+
+  <!-- Protección: si ya está autenticado, redirigir -->
+  <script>
+    (function(){
+      try {
+        const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+        if(auth && auth.user){
+          window.location.href = 'productos.html';
+        }
+      } catch(e){ /* no hacer nada */ }
+    })();
+  </script>
+</body>
+</html>

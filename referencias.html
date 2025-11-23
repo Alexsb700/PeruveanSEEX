@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Referencias - PERUVIAN SEEX</title>
+  <!-- Fondo negro inicial para evitar flash blanco -->
+  <style>body{background:#0d0d0d;}</style>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">⚡ PERUVIAN SEEX ⚡</div>
+    <nav class="nav">
+      <a href="productos.html" class="nav-link">Productos</a>
+      <a href="metodos.html" class="nav-link">Métodos</a>
+      <a href="contacto.html" class="nav-link">Contacto</a>
+      <a href="#" id="logoutLinkRefs" class="nav-link">Cerrar sesión</a>
+    </nav>
+    <!-- Música eliminada -->
+  </header>
+
+  <main class="main">
+    <h2 class="section-title">📸 Referencias</h2>
+
+    <div class="refs-grid">
+      <figure class="ref-card">
+        <img src="Imagenes/clientes satifescho.jpg" alt="Ref1">
+        <figcaption><strong>Instalación Rápida</strong><small> - Instalación en menos de 10 min y ayuda de cómo activar.</small></figcaption>
+      </figure>
+
+      <figure class="ref-card">
+        <img src="Imagenes/DEMOSTRACION SILENT.png" alt="Ref2">
+        <figcaption><strong>Aim Silent</strong><small> - Silent más de 50 partidas y nada de black ni ban.</small></figcaption>
+      </figure>
+
+      <figure class="ref-card">
+        <img src="Imagenes/partidas ganadas.jpg" alt="Ref3">
+        <figcaption><strong>Más de 15 Rachas con el Panel Supreme</strong><small> - Acumula racha sin miedo con nuestro Panel Supreme full.</small></figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <script src="Scrip.js"></script>
+  <script>
+    // Protección de login
+    (function(){
+      try {
+        const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+        if(!auth || !auth.user) window.location.href = 'login.html';
+      } catch(e) { window.location.href = 'login.html'; }
+    })();
+  </script>
+</body>
+</html>

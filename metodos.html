@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Métodos - PERUVIAN SEEX</title>
+    <!-- Fondo negro inicial para evitar flash blanco -->
+    <style>body{background:#0d0d0d;}</style>
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="logo">⚡ PERUVIAN SEEX ⚡</div>
+        <nav class="nav">
+            <a href="productos.html" class="nav-link">Productos</a>
+            <a href="referencias.html" class="nav-link">Referencias</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+            <a href="#" id="logoutLinkPay" class="nav-link">Cerrar sesión</a>
+        </nav>
+        <!-- Música eliminada -->
+    </header>
+
+    <main class="main">
+        <h2 class="section-title">💳 Métodos de Pago</h2>
+
+        <div class="pay-grid">
+
+            <!-- YAPE -->
+            <div class="ref-card payment-btn" data-pay="yape">
+                <img src="Imagenes/ICONO DE YAPE.png" alt="Yape">
+                <figcaption>
+                    <h3>Yape QR</h3>
+                    <p>Se aceptan pagos al número <b>51 908 768 528</b>. Enviar captura del pago al WhatsApp.</p>
+                </figcaption>
+            </div>
+
+            <!-- PAYPAL -->
+            <div class="ref-card payment-btn" data-pay="paypal">
+                <img src="Imagenes/ICONO DE M PAY.png" alt="PayPal">
+                <figcaption>
+                    <h3>PayPal</h3>
+                    <p>Pagos internacionales vía PayPal. Enviar comprobante al WhatsApp.</p>
+                </figcaption>
+            </div>
+
+            <!-- DIAMANTES FF -->
+            <div class="ref-card payment-btn" data-pay="ff">
+                <img src="Imagenes/FREE FIRE.PNG" alt="Diamantes">
+                <figcaption>
+                    <h3>Pagar con Diamantes</h3>
+                    <p>Pagos con diamantes al ID <b>2015530736</b>. Enviar captura del comprobante al WhatsApp.</p>
+                </figcaption>
+            </div>
+
+            <!-- PICHINCHA -->
+            <div class="ref-card payment-btn" data-pay="pichincha">
+                <img src="Imagenes/PAGOS PICHINCHA.png" alt="Banco Pichincha">
+                <figcaption>
+                    <h3>Pago Banco Pichincha</h3>
+                    <p>Transferencia al Banco Pichincha (Ecuador). Enviar comprobante al WhatsApp.</p>
+                </figcaption>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Scripts generales -->
+    <script src="Scrip.js"></script>
+
+    <script>
+        // Protección de login
+        (function () {
+            try {
+                const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+                if (!auth || !auth.user) window.location.href = 'login.html';
+            } catch (e) { window.location.href = 'login.html'; }
+        })();
+
+        // Modal de pagos
+        const modal = document.getElementById("modal");
+        const modalBody = document.getElementById("modalBody");
+        const modalClose = document.getElementById("modalClose");
+
+        modalClose.addEventListener("click", () => modal.classList.add("hidden"));
+        window.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+
+        document.querySelectorAll(".payment-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const pay = btn.dataset.pay;
+
+                // YAPE
+                if (pay === "yape") {
+                    modalBody.innerHTML = `
+                        <h3 style="text-align:center">Pagar con Yape</h3>
+                        <img src="Imagenes/PAGO DE MI YAPE.jpg" style="width:100%;border-radius:14px;margin-top:10px;">
+                        <p style="text-align:center;margin-top:12px;">
+                        Escanea el código y envía tu comprobante al WhatsApp.</p>
+                        <a href="https://wa.me/51902054962" target="_blank" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">Enviar comprobante</a>`;
+                }
+
+                // PAYPAL
+                if (pay === "paypal") {
+                    modalBody.innerHTML = `
+                        <h3 style="text-align:center">Pagar con PayPal</h3>
+                        <p style="text-align:center;margin:12px 0;">Redirigiendo a PayPal...</p>
+                        <a href="https://www.paypal.me/VladimirHuayna" target="_blank" class="btn-primary" style="display:block;text-align:center;">Pagar con PayPal</a>`;
+                }
+
+                // DIAMANTES FF
+                if (pay === "ff") {
+                    modalBody.innerHTML = `
+                        <h3 style="text-align:center">Pagar con Diamantes</h3>
+                        <p style="text-align:center;margin-top:12px;">Coordina conmigo la cantidad de diamantes a enviar.</p>
+                        <a href="https://wa.me/51902054962" target="_blank" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">Hablar por WhatsApp</a>`;
+                }
+
+                // PICHINCHA
+                if (pay === "pichincha") {
+                    modalBody.innerHTML = `
+                        <h3 style="text-align:center">Pago Banco Pichincha</h3>
+                        <p style="margin-top:10px;text-align:center;">
+                            Realiza tu transferencia al Banco Pichincha Ecuador.<br><br>
+                            <b>Cuenta:</b> 2210154765<br>
+                            <b>Titular:</b> Evelin Parraga<br>
+                            <b>Tipo:</b> Ahorros
+                        </p>
+                        <a href="https://wa.me/51902054962" target="_blank" class="btn-primary" style="display:block;text-align:center;margin-top:10px;">
+                            Enviar comprobante
+                        </a>`;
+                }
+
+                modal.classList.remove("hidden");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

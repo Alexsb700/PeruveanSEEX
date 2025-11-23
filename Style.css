@@ -1,0 +1,404 @@
+/* ===========================
+   RESET GENERAL
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Oxanium', sans-serif;
+}
+
+body {
+  background: #000000ee;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* FONT */
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700&display=swap');
+/* ===========================
+   TOPBAR
+=========================== */
+.topbar {
+  width: 100%;
+  padding: 15px 25px;
+  background: rgb(85, 1, 163);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgb(55, 0, 255);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffe600fd;
+  text-shadow: 0 0 12px #ff0037, 0 0 28px #f00050;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-link {
+  color: #00ff55;
+  text-decoration: none;
+  font-size: 16px;
+  transition: .2s;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px #ff004c;
+  transform: translateY(-2px);
+}
+
+/* MUSIC CONTROL */
+.music-controls button {
+  background: transparent;
+  border: 2px solid #4d05f3;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.music-controls button:hover {
+  background: #ff0033;
+  box-shadow: 0 0 12px #ff0033;
+}
+
+/* ===========================
+   CONTENEDOR PRINCIPAL
+=========================== */
+.main {
+  width: 90%;
+  margin: 40px auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  color: #ff0000;
+  text-shadow: 0 0 15px #030001;
+  margin-bottom: 25px;
+}
+
+/* ===========================
+   AUTH (LOGIN & REGISTER)
+=========================== */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.auth-card {
+  width: 340px;
+  background: rgba(24, 0, 10, 0.7);
+  padding: 30px;
+  border-radius: 16px;
+  border: 2px solid #5900fd7a;
+  box-shadow: 0 0 15px #3e00e9;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: rgba(90, 20, 40, 0.45);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-card input::placeholder {
+  color: #ffb3c9b4;
+}
+
+/* ===========================
+   BOTONES
+=========================== */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(45deg, #ff0033, #ff006e);
+  border: none;
+  border-radius: 12px;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 0 15px #ff0033;
+  transition: .22s;
+}
+
+.btn-primary:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 28px #ff0059;
+}
+
+.btn-outline {
+  padding: 12px 20px;
+  border: 2px solid #ff003c;
+  background: transparent;
+  border-radius: 12px;
+  color: #ff7897;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-outline:hover {
+  background: #ff0033;
+  color: #fff;
+  box-shadow: 0 0 20px #ff0033;
+}
+
+/* ===========================
+   PRODUCTOS
+=========================== */
+.productos-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: rgba(15, 0, 3, 0.65);
+  border-radius: 18px;
+  padding-bottom: 15px;
+  border: 2px solid #ff003333;
+  box-shadow: 0 0 15px #ff00406c;
+  transition: .25s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 28px #ff0047;
+}
+
+.card-media img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+  pointer-events: none !important;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-desc {
+  color: #f3c4cb;
+}
+
+.prices {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* ===========================
+   REFERENCIAS / CONTACTO
+=========================== */
+.refs-grid, 
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.ref-card {
+  background: rgba(10, 0, 4, 0.795);
+  padding: 10px;
+  border-radius: 14px;
+  text-align: center;
+  border: 2px solid #ff003333;
+  box-shadow: 0 0 15px #ff004270;
+}
+
+.ref-card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.ref-card figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.contact-panel {
+  background: rgba(55, 0, 20, 0.6);
+  padding: 25px;
+  border-radius: 18px;
+  border: 2px solid #0004ff8e;
+  width: 90%;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 0 15px #ff0042;
+}
+
+/* ===========================
+   MODAL - FIX CLICKS
+=========================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity .25s ease;
+  pointer-events: all;
+  z-index: 999;
+}
+
+.modal.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.modal-content {
+  background: #2a0012;
+  padding: 20px;
+  border-radius: 18px;
+  width: 330px;
+  border: 2px solid #ff005085;
+  box-shadow: 0 0 25px #ff004c;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  float: right;
+}
+
+/* ===========================
+   FIX GENERAL CLICKS
+=========================== */
+
+.product-card,
+.card-body,
+.card-actions,
+.buy-btn,
+.btn-primary,
+.btn-outline {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 20 !important;
+}
+
+/* ===========================
+   PANEL DE CONTACTO MEJORADO
+=========================== */
+.contact-panel {
+  background: rgba(65, 1, 24, 0.8); /* fondo con glow */
+  padding: 40px 30px; /* más espacio interno */
+  border-radius: 20px;
+  border: 2px solid #ff0043aa;
+  box-shadow: 0 0 20px #ff0043, 0 0 35px #ff006e inset;
+  max-width: 500px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* separa los elementos entre sí */
+  align-items: center;
+  text-align: center;
+}
+
+/* Título del panel */
+.contact-panel h2 {
+  color: #ff6c87;
+  text-shadow: 0 0 10px #ff0043, 0 0 20px #ff006e;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* Nota de contacto */
+.contact-panel .contact-note {
+  font-size: 15px;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* Contenedor de botones */
+.contact-panel .contact-actions {
+  display: flex;
+  flex-direction: column; /* de arriba a abajo */
+  gap: 15px; /* espacio entre botones */
+  width: 100%;
+}
+
+/* Botones internos */
+.contact-panel a.btn-primary,
+.contact-panel a.btn-outline {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+/* Botón principal */
+.contact-panel a.btn-primary {
+  background: linear-gradient(45deg, #ff0043, #ff006e);
+  color: #fff;
+  box-shadow: 0 0 15px #ff0043, 0 0 25px #ff006e inset;
+  transition: 0.3s;
+}
+
+.contact-panel a.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #ff0043, 0 0 35px #ff006e inset;
+}
+
+/* Botón outline */
+.contact-panel a.btn-outline {
+  border: 2px solid #ff0043;
+  background: transparent;
+  color: #ff7897;
+  transition: 0.3s;
+}
+
+.contact-panel a.btn-outline:hover {
+  background: #ff0033;
+  color: #fff;
+  box-shadow: 0 0 20px #ff0033;
+}
+
+/* Texto final de atención */
+.contact-panel p.muted {
+  font-size: 14px;
+  color: #ccc;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+body {
+  background: rgb(0, 0, 0); /* fondo negro puro */
+  color: #fff; /* texto blanco */
+  min-height: 100vh;
+}

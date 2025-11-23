@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Productos - PERUVIAN SEEX</title>
+  <!-- Fondo negro inicial para evitar flash blanco -->
+  <style>
+    body {
+      background: #0d0d0d;
+    }
+  </style>
+  <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="logo">⚡ PERUVIAN SEEX ⚡</div>
+    <nav class="nav">
+      <a href="referencias.html" class="nav-link">Referencias</a>
+      <a href="metodos.html" class="nav-link">Métodos</a>
+      <a href="contacto.html" class="nav-link">Contacto</a>
+      <a href="#" id="logoutLinkProducts" class="nav-link">Cerrar sesión</a>
+    </nav>
+    <!-- Música eliminada -->
+  </header>
+
+  <main class="main">
+    <h2 class="section-title">🛒 Productos</h2>
+
+    <section class="productos-list">
+      <!-- PRODUCT 1 -->
+      <article class="product-card" data-id="PANEL FULL">
+        <div class="card-media"><img src="Imagenes/Imagel panel.jpg" alt="Panel Full"></div>
+        <div class="card-body">
+          <h3>Panel Full</h3>
+          <p class="card-desc">
+            Panel A Full Con Todas Las Cremas Todos Los Aimbots Head - Neck - Rage - Legit - Fantasma - Fake Lags -
+            Camara Side - Teleport - ETC - Recordar Una vez Hagas EL Pago Sea Por Yape O Paypal Tomar Captura Y Mandarme
+            Mensaje Al
+            Whatsapp o Avisar Para Poder
+            Darle La Key Y ayudarles Con La Activacion.
+          </p>
+          <div class="prices">
+            <span>Semanal: <b>20 S/</b></span>
+            <span>Mensual: <b>40 S/</b></span>
+            <span>Permanente: <b>75 S/</b></span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary buy-btn" data-method="paypal">Comprar (PayPal)</button>
+            <button class="btn-outline buy-btn" data-method="yape">Comprar (Yape)</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 2 -->
+      <article class="product-card" data-id="PANEL SUPREME">
+        <div class="card-media"><img src="Imagenes/image.png" alt="Panel Supreme"></div>
+        <div class="card-body">
+          <h3>Panel Supreme</h3>
+          <p class="card-desc">
+            Contamos Con Up Player - Speed - Wallhack - Camara Side - Fakeg Lags - Fantasma y Mas Opciones Para Cuenta
+            Princiapales - Recordar Una vez Hagas EL Pago Sea Por Yape O Paypal Tomar Captura Y Mandarme Mensaje Al
+            Whatsapp o Avisar Para Poder
+            Darle La Key Y ayudarles Con La Activacion.
+          </p>
+          <div class="prices">
+            <span>Semanal: <b>25 S/</b></span>
+            <span>Mensual: <b>45 S/</b></span>
+            <span>Permanente: <b>90 S/</b></span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary buy-btn" data-method="paypal">Comprar (PayPal)</button>
+            <button class="btn-outline buy-btn" data-method="yape">Comprar (Yape)</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 3 -->
+      <article class="product-card" data-id="AIM SILENT">
+        <div class="card-media"><img src="Imagenes/Im silent.jpg" alt="Aim Silent"></div>
+        <div class="card-body">
+          <h3>Aim Silent</h3>
+          <p class="card-desc">
+            Contamos Con Silent Fino mas de 50 Paritdas Sin Blacklist O Ban - Speed Fino - Tp Base a Base - fly y mucho
+            mas - Igual Recomendado Para Cuentas Secundarias Para Acarrear - Recordar
+            Una vez Hagas EL Pago Sea Por Yape O Paypal Tomar Captura Y Mandarme Mensaje Al Whatsapp o Avisar Para Poder
+            Darle La Key Y ayudarles Con La Activacion.
+          </p>
+          <div class="prices">
+            <span>Semanal: <b>30 S/</b></span>
+            <span>Mensual: <b>50 S/</b></span>
+            <span>Permanente: <b>120 S/</b></span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary buy-btn" data-method="paypal">Comprar (PayPal)</button>
+            <button class="btn-outline buy-btn" data-method="yape">Comprar (Yape)</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="Scrip.js"></script>
+
+  <script>
+    // Protección de login
+    (function () {
+      try {
+        const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+        if (!auth || !auth.user) window.location.href = 'login.html';
+      } catch (e) { window.location.href = 'login.html'; }
+    })();
+
+    // Modal de compras
+    const modal = document.getElementById("modal");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    modalClose.addEventListener("click", () => modal.classList.add("hidden"));
+    window.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+
+    document.querySelectorAll(".buy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const metodo = btn.dataset.method;
+
+        if (metodo === "yape") {
+          modalBody.innerHTML = `
+            <h3 style="text-align:center;margin-bottom:10px">Pagar con Yape</h3>
+            <img src="imagenes/PAGO DE MI YAPE.jpg" alt="QR Yape" style="width:100%;border-radius:12px;box-shadow:0 0 15px #c200ff">
+            <p style="text-align:center;margin-top:12px;font-size:15px;color:#d9c2ff">
+              Escanea el QR y envíame el comprobante por WhatsApp.
+            </p>
+            <a href="https://wa.me/51902054962" target="_blank" class="btn-primary" style="display:block;margin-top:10px;text-align:center;">
+              Enviar Comprobante
+            </a>
+          `;
+          modal.classList.remove("hidden");
+        }
+
+        if (metodo === "paypal") {
+          modalBody.innerHTML = `
+            <h3 style="text-align:center;margin-bottom:10px">Pagar con PayPal</h3>
+            <a href="https://www.paypal.me/VladimirHuayna" target="_blank" class="btn-primary" style="display:block;text-align:center;">
+              Ir a PayPal
+            </a>
+          `;
+          modal.classList.remove("hidden");
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

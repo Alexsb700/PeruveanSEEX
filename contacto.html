@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contacto - PERUVIAN SEEX</title>
+  <!-- Fondo negro inicial para evitar flash blanco -->
+  <style>body { background: #0d0d0d; }</style>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">⚡ PERUVIAN SEEX ⚡</div>
+    <nav class="nav">
+      <a href="productos.html" class="nav-link">Productos</a>
+      <a href="referencias.html" class="nav-link">Referencias</a>
+      <a href="metodos.html" class="nav-link">Métodos</a>
+      <a href="#" id="logoutLinkContact" class="nav-link">Cerrar sesión</a>
+    </nav>
+    <!-- Música eliminada, botón eliminado -->
+  </header>
+
+  <main class="main">
+    <h2 class="section-title">📞 Contacto</h2>
+    <div class="contact-panel">
+      <p class="contact-note">Escríbeme directamente o únete al grupo para soporte / compras.</p>
+      <div class="contact-actions">
+        <a class="btn-primary" href="https://wa.me/51902054962" target="_blank">📱 Mi WhatsApp: +51 902 054 962</a>
+        <a class="btn-outline" href="https://chat.whatsapp.com/DKZO5gmgvfQ6pT0lk3UICG" target="_blank">👥 Grupo de WhatsApp</a>
+      </div>
+      <p class="muted">Atención 24/7 • Ayuda Con La Instalación a 100%</p>
+    </div>
+  </main>
+
+  <!-- Scripts generales -->
+  <script src="Scrip.js"></script>
+
+  <!-- Protección: si no está autenticado, redirigir -->
+  <script>
+    (function(){
+      try {
+        const auth = JSON.parse(localStorage.getItem('ps_auth') || 'null');
+        if(!auth || !auth.user) {
+          window.location.href = 'login.html';
+        }
+      } catch(e) { 
+        window.location.href = 'login.html'; 
+      }
+    })();
+  </script>
+</body>
+</html>
